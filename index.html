@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA - Luxury Fashion</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">AURA</div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li class="dropdown">
+                    <a href="#shop">Shop</a>
+                    <div class="dropdown-content">
+                        <a href="#clothing">Clothing</a>
+                        <a href="#accessories">Accessories</a>
+                        <a href="#footwear">Footwear</a>
+                        <a href="#outerwear">Outerwear</a>
+                        <a href="#activewear">Activewear</a>
+                        <a href="#intimates">Intimates</a>
+                        <a href="#swimwear">Swimwear</a>
+                    </div>
+                </li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#cart" class="cart-icon">🛍️ Cart</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>AURA</h1>
+            <p>Timeless Elegance. Elevated Style.</p>
+            <button class="cta-btn">Explore Collection</button>
+        </div>
+        <div class="hero-background"></div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories" id="shop">
+        <div class="section-title">
+            <h2>Curated Collections</h2>
+            <p>Discover our handpicked luxury selections</p>
+        </div>
+        <div class="categories-grid">
+            <!-- Clothing -->
+            <div class="category-card" onclick="showCategory('clothing')">
+                <div class="card-image clothing-bg"></div>
+                <h3>Clothing</h3>
+                <p>Premium dresses, tops & more</p>
+            </div>
+
+            <!-- Accessories -->
+            <div class="category-card" onclick="showCategory('accessories')">
+                <div class="card-image accessories-bg"></div>
+                <h3>Accessories</h3>
+                <p>Bags, belts & jewelry</p>
+            </div>
+
+            <!-- Footwear -->
+            <div class="category-card" onclick="showCategory('footwear')">
+                <div class="card-image footwear-bg"></div>
+                <h3>Footwear</h3>
+                <p>Designer shoes & heels</p>
+            </div>
+
+            <!-- Outerwear -->
+            <div class="category-card" onclick="showCategory('outerwear')">
+                <div class="card-image outerwear-bg"></div>
+                <h3>Outerwear</h3>
+                <p>Coats, jackets & blazers</p>
+            </div>
+
+            <!-- Activewear -->
+            <div class="category-card" onclick="showCategory('activewear')">
+                <div class="card-image activewear-bg"></div>
+                <h3>Activewear</h3>
+                <p>Performance & style combined</p>
+            </div>
+
+            <!-- Intimates -->
+            <div class="category-card" onclick="showCategory('intimates')">
+                <div class="card-image intimates-bg"></div>
+                <h3>Intimates</h3>
+                <p>Luxury essentials & lingerie</p>
+            </div>
+
+            <!-- Swimwear -->
+            <div class="category-card" onclick="showCategory('swimwear')">
+                <div class="card-image swimwear-bg"></div>
+                <h3>Swimwear</h3>
+                <p>Summer collection</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <div class="section-title">
+            <h2>Featured Products</h2>
+            <p>New & Trending</p>
+        </div>
+        <div class="products-grid" id="products-grid">
+            <!-- Products will be dynamically loaded here -->
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-content">
+            <h2>About AURA</h2>
+            <p>AURA represents the pinnacle of luxury fashion, where timeless elegance meets contemporary design. Each piece in our collection is carefully curated to embody sophistication, quality, and individuality.</p>
+            <div class="about-features">
+                <div class="feature">
+                    <h4>Premium Quality</h4>
+                    <p>Only the finest materials & craftsmanship</p>
+                </div>
+                <div class="feature">
+                    <h4>Exclusive Designs</h4>
+                    <p>Limited edition collections</p>
+                </div>
+                <div class="feature">
+                    <h4>Sustainability</h4>
+                    <p>Ethical & eco-conscious fashion</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="section-title">
+            <h2>Get In Touch</h2>
+            <p>We'd love to hear from you</p>
+        </div>
+        <div class="contact-form">
+            <input type="text" placeholder="Your Name" class="input-field">
+            <input type="email" placeholder="Your Email" class="input-field">
+            <textarea placeholder="Your Message" class="input-field" rows="5"></textarea>
+            <button class="cta-btn">Send Message</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>AURA</h4>
+                <p>Luxury Fashion Redefined</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#shop">Shop</a></li>
+                    <li><a href="#about">About</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-links">
+                    <a href="#">Instagram</a>
+                    <a href="#">Facebook</a>
+                    <a href="#">Twitter</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 AURA Luxury Fashion. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
