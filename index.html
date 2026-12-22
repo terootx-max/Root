@@ -1,181 +1,143 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AURA - Luxury Fashion</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse AURA's fashion collection, explore colors and save a shopping bag on your device. A storefront demo built with HTML, CSS and JavaScript.">
+  <meta name="theme-color" content="#fbfaf7">
+  <title>AURA — The Signature Edit</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="store.js"></script>
+  <script defer src="script.js"></script>
 </head>
-<body>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="logo">AURA</div>
-            <ul class="nav-menu">
-                <li><a href="#home">Home</a></li>
-                <li class="dropdown">
-                    <a href="#shop">Shop</a>
-                    <div class="dropdown-content">
-                        <a href="#clothing">Clothing</a>
-                        <a href="#accessories">Accessories</a>
-                        <a href="#footwear">Footwear</a>
-                        <a href="#outerwear">Outerwear</a>
-                        <a href="#activewear">Activewear</a>
-                        <a href="#intimates">Intimates</a>
-                        <a href="#swimwear">Swimwear</a>
-                    </div>
-                </li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#contact">Contact</a></li>
-                <li><a href="#cart" class="cart-icon">🛍️ Cart</a></li>
-            </ul>
-        </div>
+<body id="home">
+  <a href="#shop" class="skip">Skip to collection</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="search-icon" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="bag-icon" viewBox="0 0 24 24"><path d="M4.5 7.5h15l1 14h-17zM8.5 9V6a3.5 3.5 0 0 1 7 0v3"/></symbol>
+    <symbol id="close-icon" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="down-icon" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  </svg>
+  <header>
+    <nav class="frame" aria-label="Main">
+      <button type="button" id="menu" class="icon-only" aria-controls="links" aria-expanded="false" aria-label="Menu">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg>
+      </button>
+      <div id="links">
+        <a href="#shop">Shop</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a class="wordmark" href="#home" aria-label="Aura home">AURA</a>
+      <div class="actions">
+        <button id="find" type="button" aria-label="Search collection">
+          <svg aria-hidden="true"><use href="#search-icon"/></svg><span>Search</span>
+        </button>
+        <button id="open-bag" type="button" aria-haspopup="dialog">
+          <svg aria-hidden="true"><use href="#bag-icon"/></svg>
+          <span>Bag</span> (<span id="count">0</span>)
+        </button>
+      </div>
     </nav>
-
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-        <div class="hero-content">
-            <h1>AURA</h1>
-            <p>Timeless Elegance. Elevated Style.</p>
-            <button class="cta-btn">Explore Collection</button>
-        </div>
-        <div class="hero-background"></div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="headline">
+      <div class="frame">
+        <p class="eyebrow">AURA Atelier</p>
+        <h1 id="headline">The Signature<br><em>Edit</em></h1>
+        <a class="action light" href="#shop">Explore collection</a>
+      </div>
     </section>
-
-    <!-- Categories Section -->
-    <section class="categories" id="shop">
-        <div class="section-title">
-            <h2>Curated Collections</h2>
-            <p>Discover our handpicked luxury selections</p>
-        </div>
-        <div class="categories-grid">
-            <!-- Clothing -->
-            <div class="category-card" onclick="showCategory('clothing')">
-                <div class="card-image clothing-bg"></div>
-                <h3>Clothing</h3>
-                <p>Premium dresses, tops & more</p>
-            </div>
-
-            <!-- Accessories -->
-            <div class="category-card" onclick="showCategory('accessories')">
-                <div class="card-image accessories-bg"></div>
-                <h3>Accessories</h3>
-                <p>Bags, belts & jewelry</p>
-            </div>
-
-            <!-- Footwear -->
-            <div class="category-card" onclick="showCategory('footwear')">
-                <div class="card-image footwear-bg"></div>
-                <h3>Footwear</h3>
-                <p>Designer shoes & heels</p>
-            </div>
-
-            <!-- Outerwear -->
-            <div class="category-card" onclick="showCategory('outerwear')">
-                <div class="card-image outerwear-bg"></div>
-                <h3>Outerwear</h3>
-                <p>Coats, jackets & blazers</p>
-            </div>
-
-            <!-- Activewear -->
-            <div class="category-card" onclick="showCategory('activewear')">
-                <div class="card-image activewear-bg"></div>
-                <h3>Activewear</h3>
-                <p>Performance & style combined</p>
-            </div>
-
-            <!-- Intimates -->
-            <div class="category-card" onclick="showCategory('intimates')">
-                <div class="card-image intimates-bg"></div>
-                <h3>Intimates</h3>
-                <p>Luxury essentials & lingerie</p>
-            </div>
-
-            <!-- Swimwear -->
-            <div class="category-card" onclick="showCategory('swimwear')">
-                <div class="card-image swimwear-bg"></div>
-                <h3>Swimwear</h3>
-                <p>Summer collection</p>
-            </div>
-        </div>
+    <section class="frame" id="shop" aria-labelledby="collection-title" tabindex="-1">
+      <div class="toolbar">
+        <h2 id="collection-title">The collection</h2>
+        <label class="search-field">
+          <svg aria-hidden="true"><use href="#search-icon"/></svg>
+          <input type="search" id="search" placeholder="Search catalog" aria-label="Search by piece or color">
+        </label>
+        <label class="select">
+          <select id="sort" aria-label="Sort by">
+            <option value="">Featured</option>
+            <option value="asc">Price low to high</option>
+            <option value="desc">Price high to low</option>
+          </select>
+          <svg aria-hidden="true"><use href="#down-icon"/></svg>
+        </label>
+      </div>
+      <div class="filters">
+        <div id="categories" role="group" aria-label="Filter by category"></div>
+        <label class="select mobile-filter">
+          <select id="category" aria-label="Filter by category"></select>
+          <svg aria-hidden="true"><use href="#down-icon"/></svg>
+        </label>
+        <span id="results" role="status"></span>
+      </div>
+      <noscript>Please enable JavaScript to browse the catalog and use the bag.</noscript>
+      <div id="products-grid"></div>
+      <div id="empty" hidden>
+        <h3>No pieces found</h3>
+        <p>Try another search or choose a different category.</p>
+        <button class="action" id="reset" type="button">Clear filters</button>
+      </div>
     </section>
+    <div class="info">
+      <div class="frame">
+        <section id="about" aria-labelledby="about-title">
+          <p class="eyebrow">Behind the edit</p>
+          <h2 id="about-title">About AURA</h2>
+          <p>A study in texture and silhouette, from tailored wool to fluid silk. Explore the collection and save your favorite pieces in a bag on this device.</p>
+          <p>This storefront is a demo. The products and images are illustrative. No orders or payments are processed.</p>
+          <a class="underlined" href="https://github.com/terootx-max/Root">Explore the project on GitHub</a>
+        </section>
+        <section id="contact" aria-labelledby="contact-title">
+          <h2 id="contact-title">Get in touch</h2>
+          <p>Prepare a note to save on your device. This demo does not send messages.</p>
+          <form id="note">
+            <label>Your name<input name="name" autocomplete="name" maxlength="100" required></label>
+            <label>Email<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+            <label>Message<textarea name="message" rows="3" maxlength="2500" required></textarea></label>
+            <button class="action" type="submit" disabled>Download draft</button>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="frame">
+    <a class="wordmark" href="#home">AURA</a>
+    <a href="https://github.com/terootx-max/Root/issues">Project feedback</a>
+    <a href="#home">Back to top</a>
+  </footer>
 
-    <!-- Products Section -->
-    <section class="products" id="products">
-        <div class="section-title">
-            <h2>Featured Products</h2>
-            <p>New & Trending</p>
-        </div>
-        <div class="products-grid" id="products-grid">
-            <!-- Products will be dynamically loaded here -->
-        </div>
-    </section>
+  <dialog id="detail" aria-labelledby="detail-name">
+    <button class="close icon-only" aria-label="Close details" type="button"><svg aria-hidden="true"><use href="#close-icon"/></svg></button>
+    <img alt="" id="detail-image">
+    <div class="detail-content">
+      <p id="detail-category" class="eyebrow"></p>
+      <h2 id="detail-name"></h2>
+      <p id="detail-color"></p>
+      <p id="detail-price"></p>
+      <button id="detail-add" class="action" type="button">Add to bag</button>
+    </div>
+  </dialog>
 
-    <!-- About Section -->
-    <section class="about" id="about">
-        <div class="about-content">
-            <h2>About AURA</h2>
-            <p>AURA represents the pinnacle of luxury fashion, where timeless elegance meets contemporary design. Each piece in our collection is carefully curated to embody sophistication, quality, and individuality.</p>
-            <div class="about-features">
-                <div class="feature">
-                    <h4>Premium Quality</h4>
-                    <p>Only the finest materials & craftsmanship</p>
-                </div>
-                <div class="feature">
-                    <h4>Exclusive Designs</h4>
-                    <p>Limited edition collections</p>
-                </div>
-                <div class="feature">
-                    <h4>Sustainability</h4>
-                    <p>Ethical & eco-conscious fashion</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section class="contact" id="contact">
-        <div class="section-title">
-            <h2>Get In Touch</h2>
-            <p>We'd love to hear from you</p>
-        </div>
-        <div class="contact-form">
-            <input type="text" placeholder="Your Name" class="input-field">
-            <input type="email" placeholder="Your Email" class="input-field">
-            <textarea placeholder="Your Message" class="input-field" rows="5"></textarea>
-            <button class="cta-btn">Send Message</button>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="footer-content">
-            <div class="footer-section">
-                <h4>AURA</h4>
-                <p>Luxury Fashion Redefined</p>
-            </div>
-            <div class="footer-section">
-                <h4>Quick Links</h4>
-                <ul>
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#shop">Shop</a></li>
-                    <li><a href="#about">About</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <h4>Follow Us</h4>
-                <div class="social-links">
-                    <a href="#">Instagram</a>
-                    <a href="#">Facebook</a>
-                    <a href="#">Twitter</a>
-                </div>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; 2024 AURA Luxury Fashion. All rights reserved.</p>
-        </div>
-    </footer>
-
-    <script src="script.js"></script>
+  <dialog id="bag" aria-labelledby="bag-title">
+    <div class="bag-header">
+      <h2 id="bag-title">Your bag</h2>
+      <button class="close icon-only" aria-label="Close bag" type="button" autofocus><svg aria-hidden="true"><use href="#close-icon"/></svg></button>
+    </div>
+    <p id="storage-warning" hidden>Storage is unavailable. This bag only lasts until the page closes or reloads.</p>
+    <div class="bag-content">
+      <p id="empty-bag">Your bag is empty.</p>
+      <ul id="items"></ul>
+    </div>
+    <div class="bag-footer">
+      <div class="total" aria-live="polite">Subtotal <span id="subtotal"></span></div>
+      <p>Sample prices in USD. This demo does not accept orders.</p>
+      <button class="action" id="download" type="button">Download bag</button>
+      <button class="close underlined" type="button">Continue shopping</button>
+    </div>
+  </dialog>
 </body>
 </html>

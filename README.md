@@ -1,156 +1,79 @@
-# AURA - Luxury Fashion E-Commerce Platform
+# AURA
 
-## 🌟 Overview
+A fashion storefront you can run by opening `index.html`. Use it to preview a collection on a phone or desktop, experiment with product filters, or learn how a shopping bag works in plain JavaScript.
 
-AURA is a premium luxury fashion e-commerce platform featuring a curated collection of high-end clothing, accessories, and lifestyle items. With a minimalist design and sophisticated aesthetic, AURA delivers an exclusive shopping experience.
+[Download ZIP](https://github.com/terootx-max/Root/archive/refs/heads/main.zip) · [Run locally](#run-locally) · [Contribute](CONTRIBUTING.md) · [Roadmap](ROADMAP.md) · [MIT license](LICENSE)
 
-## ✨ Features
+![AURA desktop storefront with the collection search, category controls and first four products](docs/storefront.jpg)
 
-### 🛍️ Product Categories
-1. **Clothing** - Premium dresses, tops, and designer apparel
-2. **Accessories** - Luxury bags, belts, and jewelry
-3. **Footwear** - Designer shoes, heels, and boots
-4. **Outerwear** - Coats, jackets, and blazers
-5. **Activewear** - Performance wear with style
-6. **Intimates** - Luxury essentials and lingerie
-7. **Swimwear** - Summer collection essentials
+## Run locally
 
-### 💎 Current Capabilities
-- ✅ Responsive design (mobile, tablet, desktop)
-- ✅ Category filtering
-- ✅ Product showcase with 28+ items
-- ✅ Smooth navigation and animations
-- ✅ Hero section with call-to-action
-- ✅ About section highlighting brand values
-- ✅ Contact form
-- ✅ Premium dark + gold color scheme
-- ✅ Dropdown category menu
-- ✅ Cart integration (UI ready)
+Download the ZIP, extract the entire folder and open `index.html` in a modern browser. All product images, styles and scripts are bundled. There is no build step, API key or runtime dependency.
 
-## 📁 File Structure
+For predictable storage across reloads and tabs, serve the folder over HTTP. With Git and Python 3 installed, run these commands.
 
-```
-AURA/
-├── index.html          # Main HTML structure
-├── styles.css          # Complete styling (responsive)
-├── script.js           # Frontend functionality
-└── README.md           # Documentation
+```sh
+git clone https://github.com/terootx-max/Root.git
+cd Root
+python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-## 🚀 How to Use
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000) and use Ctrl+C to stop the server.
 
-### Quick Start
-1. Open `index.html` in your web browser
-2. Explore categories by clicking on "Shop" dropdown or category cards
-3. Browse products and add them to cart
-4. Use the navigation to explore different sections
+## Try the catalog
 
-### Features to Try
-- **Navigation**: Hover over "Shop" dropdown to see all categories
-- **Category Filtering**: Click any category card to filter products
-- **Smooth Scrolling**: All navigation links smoothly scroll to sections
-- **Responsive Design**: Resize your browser to see mobile-responsive layout
+The demo includes **28 sample products**, with four each in Clothing, Accessories, Footwear, Outerwear, Activewear, Intimates and Swimwear. Prices are in USD.
 
-## 🎨 Design Elements
+1. Search for `ivory shirt` and open the Premium Cotton Shirt. Add it to your bag.
+2. Increase the quantity to two. The subtotal should be **$1,798**.
+3. Continue shopping, clear the search, choose Footwear and sort by price from low to high.
+4. Add the Luxury Sneakers using the **+** button. The three pieces should total **$3,097**.
+5. Reload, open the bag and download a plain-text copy. Use Escape to close the bag.
 
-### Color Palette
-- **Primary Dark**: #1a1a1a (Luxury black)
-- **Accent Gold**: #b8860b (Premium gold)
-- **Background**: #fafafa (Clean white)
-- **Text**: #1a1a1a (Deep black for readability)
+<p>
+  <img src="docs/mobile.jpg" alt="AURA on a phone with the category selector visible" width="250">
+  <img src="docs/bag.jpg" alt="Mobile bag showing two shirts, one pair of sneakers and a 3,097 dollar subtotal" width="260">
+</p>
 
-### Typography
-- Clean, minimalist sans-serif fonts
-- Letter spacing for elegance
-- Size hierarchy for luxury feel
+## Customize a collection
 
-### Components
-- Modern card layouts
-- Smooth hover transitions
-- Gradient backgrounds for visual depth
-- Professional spacing and alignment
+Edit [catalog.js](catalog.js) to change product names, categories, colors and prices. Keep IDs stable so returning visitors see the same items in their bags. For example, the shirt costs $899, stored as 89900 cents.
 
-## 📦 Products Showcase
-
-The platform includes 28 curated products across 7 categories:
-
-- **8 Clothing items** ($899 - $2,499)
-- **8 Accessories items** ($599 - $4,999)
-- **8 Footwear items** ($1,299 - $2,199)
-- **8 Outerwear items** ($2,499 - $4,299)
-- **8 Activewear items** ($199 - $599)
-- **8 Intimates items** ($199 - $799)
-- **8 Swimwear items** ($499 - $799)
-
-## 🔄 Next Steps / Backend Integration
-
-When ready to add backend functionality, the following can be implemented:
-
-1. **Database Integration**
-   - Product management system
-   - User accounts and authentication
-   - Order tracking
-   - Inventory management
-
-2. **E-Commerce Features**
-   - Shopping cart system
-   - Payment processing (Stripe, PayPal)
-   - Order management
-   - User reviews and ratings
-
-3. **API Integration**
-   - RESTful API for products
-   - Authentication endpoints
-   - Payment gateway integration
-
-4. **Admin Dashboard**
-   - Product management
-   - Order monitoring
-   - Analytics and reporting
-
-## 💡 Customization
-
-### Adding New Products
-Edit the `products` array in `script.js`:
-```javascript
-const products = [
-    {
-        id: 29,
-        name: "Your Product Name",
-        category: "category-name",
-        price: "$price",
-        emoji: "🎯"
-    }
-];
+```js
+{ id: 2, name: "Premium Cotton Shirt", category: "clothing", color: "Ivory", cents: 89900 }
 ```
 
-### Changing Colors
-Modify CSS variables in `styles.css`:
-- Change `#b8860b` for accent color
-- Change `#1a1a1a` for dark color
-- Modify gradient colors in category cards
+The corresponding photo lives at `assets/products/2.webp`. Replacing that file changes the thumbnail, detail view and bag image together. The [contribution guide](CONTRIBUTING.md#add-a-product) walks through adding a product and testing the change.
 
-## 📱 Browser Compatibility
+## What stays on the device
 
-- ✅ Chrome/Edge (Latest)
-- ✅ Firefox (Latest)
-- ✅ Safari (Latest)
-- ✅ Mobile browsers
+- The bag stores product IDs and quantities in `localStorage` under `aura.bag.v1`. Prices come from the current catalog. If storage is blocked, the bag stays in memory and a warning appears.
+- Directly opened files can have different storage behavior across browsers. Use the local server for persistence tests.
+- **Download draft** saves a text file on your device. It does not submit a message or save contact details to the bag.
+- This is a front-end demo. It has no checkout, inventory service, user accounts or payment processing. The sample catalog and AI-generated fashion images are illustrative.
 
-## 🎯 Brand Identity
+## Test and contribute
 
-**AURA** - Where Luxury Meets Simplicity
+Use a current Node.js LTS release with npm. Node is only needed for the tests.
 
-The brand represents:
-- **Timeless Elegance** - Classic design that transcends trends
-- **Elevated Style** - Premium quality and exclusive pieces
-- **Sophisticated Minimalism** - Less is more approach to luxury
-- **Exclusivity** - Curated collections for discerning customers
+```sh
+npm ci
+npm test
+```
 
-## 📞 Contact
+The suite checks catalog records and images, local links, filtering, sorting, bag quantities, integer totals and recovery from invalid saved data. [GitHub Actions](https://github.com/terootx-max/Root/actions/workflows/node.js.yml) runs the tests on pushes and pull requests to `main`.
 
-For backend development and feature implementation, please let me know your requirements!
+| File | Purpose |
+| --- | --- |
+| [index.html](index.html) | Navigation, collection, dialogs and contact form |
+| [styles.css](styles.css) | Layout, typography, small-screen controls and focus states |
+| [catalog.js](catalog.js) | Product data and stable IDs |
+| [store.js](store.js) | Filtering, sorting, bag updates and totals |
+| [script.js](script.js) | Rendering, keyboard behavior, local storage and downloads |
+| [tests/store.test.js](tests/store.test.js) | Automated checks using Node’s built-in test runner |
 
----
+See [CONTRIBUTING.md](CONTRIBUTING.md) for first tasks and [ROADMAP.md](ROADMAP.md) for planned work. Report reproducible problems through [GitHub Issues](https://github.com/terootx-max/Root/issues/new/choose).
 
-**Ready to explore AURA? Open `index.html` and start shopping! 🌟**
+## License
+
+AURA is available under the [MIT License](LICENSE).
