@@ -1,0 +1,43 @@
+name: Report a storefront bug
+description: Describe a reproducible problem with the catalog, bag or layout.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: Please use sample data and remove private details from screenshots.
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, device and screen size
+      placeholder: Chrome on Android, 390 px wide
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: How did you open the demo?
+      options:
+        - Extracted files and opened index.html
+        - Local HTTP server
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Include any search terms, selected category and bag changes.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened instead?
+    validations:
+      required: true
